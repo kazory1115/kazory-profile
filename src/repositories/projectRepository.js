@@ -42,6 +42,7 @@ const searchableProjectText = (project) => normaliseText([
 ].join(' '));
 
 const facetsFor = (items) => ({
+  kinds: buildFacet(items, (project) => project.kind),
   categories: buildFacet(items, (project) => project.category),
   technologies: buildFacet(items, (project) => project.technologies),
   statuses: buildFacet(items, (project) => project.status),
@@ -56,7 +57,8 @@ const filterProjects = (projects, options) => {
   const technology = options.technology ?? options.technologies;
 
   return projects.filter((project) =>
-    matchesOne(project.category, category)
+    matchesOne(project.kind, options.kind)
+    && matchesOne(project.category, category)
     && matchesAny(project.technologies, technology)
     && matchesStatus(project, options)
     && matchesFeatured(project, options.featured)

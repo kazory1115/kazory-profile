@@ -2,33 +2,35 @@
   "profile": {
     "name": "蘇建維",
     "englishName": "Kazory Su",
-    "title": "後端工程師",
+    "title": "後端工程師｜系統重構、效能優化與 LLM 應用",
     "location": "台南，台灣",
     "email": "jay86888688@gmail.com",
     "githubUrl": "https://github.com/kazory1115",
-    "intro": "具全端開發經驗，專注後端系統設計、API、資料流程與既有系統重構，重視資料一致性、效能與可測試、可部署的交付。",
+    "intro": "我以後端開發為主，具全端交付經驗，透過實測、回歸與 Agent 協作，處理既有系統中的資料、效能與流程問題。",
     "summary": [
-      "具備 Web 後端開發與既有系統維護經驗，能獨立從需求分析、資料模型、API 設計到測試與部署，完成跨模組功能。",
-      "現職主要以 PHP 與 CodeIgniter 3 / 4 處理框架升級、Service Layer 拆分、RESTful API、批次匯出、身分整合與即時通訊；過去亦主導 Laravel API 建置與平台功能開發。",
-      "重視可維護架構、資料一致性與長時間任務穩定性，並透過公開專案持續累積不同語言、框架與部署環境的實作經驗。"
+      "我以後端為主，具全端交付、LLM 應用與 Agent 工作流程設計經驗。主要使用 PHP、CodeIgniter 與 MySQL，處理既有系統遷移、批次匯出、資料一致性與跨服務整合，也支援 Vue／Nuxt 前端操作。",
+      "我主導需求界定、業務判斷、方案採用與任務分工，準備或確認測試資料，操作畫面並檢查 API、Excel 等產物，再依實際結果要求修正並負責交付。",
+      "我讓 Agent 執行主要程式改寫與自動測試，安排主控、實作與獨立驗收的工作階段。我保存事實、決定、推論及廢棄規則，並依目前修改範圍收斂重複與冗餘設計。"
     ]
   },
   "navigation": [
     { "to": "/", "text": "首頁" },
     { "to": "/about", "text": "關於我" },
-    { "to": "/project", "text": "專案" },
+    { "to": "/project", "text": "案例與作品" },
     { "to": "/writing", "text": "文章" }
   ],
   "focusAreas": [
-    { "title": "領域與資料模型", "text": "先釐清系統真正要表達的規則，再設計資料結構、API 與不可繞過的領域約束。" },
-    { "title": "模組與一致性", "text": "以 Service、Repository、transaction、lock 與分頁策略處理跨模組流程及資料量成長。" },
-    { "title": "產品化與交付", "text": "從操作體驗延伸到測試、Docker、CI、桌面封裝與 Release，讓成果可以實際驗證與使用。" }
+    { "title": "定義任務與完成條件", "text": "我先說明使用者要解決的問題、交付產物、必須維持的行為與驗證方法，再交由 Agent 分析。" },
+    { "title": "保存上下文與規則", "text": "我把程式事實、需求決定與未確認推論分開；保留廢棄原因及替代規則，避免重新規劃時採回舊方案。" },
+    { "title": "安排主控、實作與獨立驗收", "text": "我依任務與工具額度分配分析、改寫及回歸，驗收工作階段依契約與產物檢查結果。" },
+    { "title": "使用同份資料比對", "text": "我在前後版各自重新匯入相同資料，核對 API 回應、寫入紀錄與 Excel，而非只看測試通過數。" },
+    { "title": "依產物修正並收斂", "text": "我親自操作 UI、查看文件；發現列序、報告用途或冗餘設計的問題後，要求修正、重驗與同步交接。" }
   ],
   "engineeringPrinciples": [
-    "Controller 不直接承擔複雜資料流程，商業邏輯應收斂到 Service 或應用層。",
-    "跨多個 Model 的更新需要有清楚的 transaction 邊界與 rollback 策略。",
-    "大量資料不做一次全撈，優先考慮 chunk、cursor、batch insert 與索引設計。",
-    "每個案例都應能回答問題在哪、為什麼這樣拆、後續如何擴充。"
+    "我要求效能改善維持輸出一致，API 回應、Excel 列序與數值都要驗收。",
+    "我把 LLM 請求成功、定位精度與地理正確性分開評估，不把 HTTP 200 或格式正確當作答案正確。",
+    "我要求結果保留證據、估算層級及未核實標記，讓使用者能判斷何時需要人工確認。",
+    "我依當前修改範圍控制複雜度，優先重用既有能力，也留下已放棄方案與原因。"
   ],
   "resume": {
     "workExperience": [
@@ -37,41 +39,33 @@
         "role": "全端工程師",
         "startDate": "2025-01",
         "endDate": null,
-        "summary": "獨立負責既有企業系統的框架升級、資料流程重構、身分整合與即時通訊功能，涵蓋 Microsoft SSO／SCIM、Socket 通知及在線模組統計，並支援 Vue／Nuxt 前端與容器化開發環境。",
+        "summary": "我主責既有系統的後端重構、資料與匯出效能改善、地圖地址分析及跨服務整合，也支援前端交付。我負責需求、選型、業務判斷、分工與人工驗收，主要改寫及自動測試由 Agent 執行。",
         "highlights": [
-          "主導 CodeIgniter 3 至 CodeIgniter 4 升級與重構，將跨模組流程收斂到 Service Layer，讓責任邊界更清楚。",
-          "設計並完成既有 AJAX 資料互動的 RESTful API 化，供 Vue 3／Nuxt 3 前端使用，並調整核心 API 的資料結構與傳輸內容。",
-          "針對 PHP 直接執行大型資料打包造成的記憶體爆量問題，設計並改由程式預先定義的 exec 指令觸發 Linux 壓縮，曾處理約 2GB 的打包檔。",
-          "設計 JSON 狀態檔與前端輪詢流程回報打包進度及錯誤，完成後才呼叫下載 API；搭配產物清理排程，降低多人打包時的 PHP 負荷與失敗情況。",
-          "設計並建立資料庫驅動的任務佇列，將郵件發送與大量資料匹配等非同步任務寫入資料表，由 Linux 排程觸發 CLI Command 依任務類型執行，避免在同步 API 中直接處理長時間工作。",
-          "完成 Microsoft SSO 與 SCIM 整合，處理企業身分驗證及使用者資料同步流程。",
-          "將每頁至少 3 次、複雜頁面可能超過 10 次的通知輪詢，設計為僅在通知事件觸發時透過 Socket 推送，避免無效通知查詢與重複請求，並支援在線人數統計需求。",
-          "重新設計並上線既有在線模組，將各模組分散輪詢改為集中式 Socket 架構，建立閱讀在線人數與模組房間 API，搭配主機排程統計平台使用人數；API 與 Socket 公開介面僅允許主機存取，在確保安全性的同時降低 GCP 流量成本。",
-          "導入 SonarQube 進行程式碼品質檢查，並建立 Dockerfile／Docker Compose 多服務開發環境。"
+          "我採漸進方式遷移新舊框架，保留既有入口，逐步替換寫入、報表與網站流程，維持資料歸屬及網址相容。",
+          "我改善重複查詢與批次更新；本機第二輪 40 個讀取情境查詢 36,415 → 1,268，27 個寫入情境 13,837 → 3,508，API 與 Excel 比對一致。",
+          "我選定 XLSX 範本串流寫入；Windows 合成 20,000 筆 × 31 欄，寫檔中位數 26.29 → 2.35 秒，PHP 峰值 698 → 4 MiB。另拆分大型打包，曾成功下載約 3 GB ZIP，未做同條件效能對照。",
+          "我將 LLM 用於多語地址與地圖候選判斷，處理輸入識別、結構及證據驗證、估算標記與逐筆用量；把成功率、精度及地理正確性分開評估。",
+          "我主責事件通知與在線統計重建，讓瀏覽器經驗證接收事件，再由 HTTP 取得可見資料；發布及統計端點留在伺服器側，合併摘要並分波分散尖峰。"
         ],
-        "technologies": ["PHP", "CodeIgniter 3 / 4", "Laravel", "MySQL", "Linux", "Cron", "RESTful API", "Vue 3", "Nuxt 3", "Docker Compose", "SonarQube"]
+        "technologies": ["PHP", "CodeIgniter 3 / 4", "MySQL", "Vue / Nuxt", "Node.js / WebSocket", "Python", "LLM API", "Claude Code / Codex", "PHPUnit / Playwright", "Linux / Docker"]
       },
       {
         "organization": "紅崴科技股份有限公司",
         "role": "PHP 軟體工程師（實習）",
         "startDate": "2023-08",
         "endDate": "2024-07",
-        "summary": "以 PHP 軟體工程師角色獨立完成既有電商與課程平台的功能開發、活動模組、系統維護及跨系統 API 串接。",
+        "summary": "我以 PHP 工程師的角色，獨立完成電商與課程平台功能、活動模組、既有系統維護及跨系統 API 串接。",
         "highlights": [
-          "依需求獨立完成新功能與活動模組，並負責既有電商、課程平台的維護與升級。",
-          "使用 AngularJS、PHP、JavaScript 與 CSS 完成前後端功能及資料互動。",
-          "主導 Laravel API 建置，透過 Postman 測試與除錯，並以 Git 進行多人協作與版本控制。"
+          "我依需求完成電商與課程平台的新功能及活動流程。",
+          "我使用 AngularJS、PHP、JavaScript 與 CSS 維護既有前後端操作。",
+          "我主導 Laravel API 建置，以 Postman 測試及除錯。",
+          "我透過 Git 參與多人協作及版本控制。"
         ],
         "technologies": ["PHP", "Laravel", "MySQL", "AngularJS", "JavaScript", "CSS", "RESTful API", "Postman", "Git"]
       }
     ],
     "education": [
-      {
-        "institution": "南臺科技大學",
-        "program": "資訊管理學系・四技畢業",
-        "startDate": "2020-09",
-        "endDate": "2024-06"
-      }
+      { "institution": "南臺科技大學", "program": "資訊管理學系・四技畢業", "startDate": "2020-09", "endDate": "2024-06" }
     ],
     "certifications": [
       { "name": "網頁編輯製作 Dreamweaver", "issuer": "TQC+" },
@@ -81,25 +75,26 @@
     ]
   },
   "journey": [
-    { "period": "目前重點", "title": "把工程能力整理成可驗證的產品案例", "description": "持續補齊公開專案的問題背景、領域模型、架構取捨、測試結果與交付邊界，讓程式碼與作品說明互相佐證。" },
-    { "period": "系統重構", "title": "從既有系統整理出可演進的分層架構", "description": "處理過 CodeIgniter 升級、Service Layer 收斂、API 化與前後端責任切分，目標是降低需求疊加後的維護成本。" },
-    { "period": "公開專案", "title": "從全端系統延伸到桌面工具與互動應用", "description": "使用 Laravel、Vue、Google Apps Script、Python 與原生 Web API 實作 CRM、記帳、檔案平台、AI 去背、內容閱讀器與模擬遊戲。" }
+    { "period": "系統交付", "title": "我先保留行為，再逐步替換實作", "description": "我先界定資料歸屬與回歸條件，再遷移框架或將處理批次化，不因程式變快就接受輸出差異。" },
+    { "period": "LLM 應用", "title": "我讓地址判斷保留依據與不確定性", "description": "我把多語地址、地圖候選及 LLM 語意判斷接在同一流程，讓程式驗證結構與證據，回應保留定位層級、估算及逐筆診斷。" },
+    { "period": "開發實驗", "title": "我在本地開發分析與報告流程", "description": "我另有尚未上線的 LLM 分析與 Word 報告實驗，持續檢查輸出、用量與失敗處理。離線子代理測試模式曾建立後移除，我不將它列為現行產品能力。" }
   ],
   "skillGroups": [
     { "title": "後端工程能力", "items": ["API Design", "Domain Modeling", "Data Consistency", "Service Layer", "Repository Pattern", "Transaction", "Batch Processing", "Database-backed Task Queue", "Authentication / Authorization", "Real-time Communication"] },
+    { "title": "LLM 與 Agent 實務", "items": ["結構化輸出驗證", "Token 用量與成本記錄", "非同步工作狀態", "失敗診斷", "Claude Code / Codex", "任務契約與決策交接", "同資料回歸驗收"] },
     { "title": "目前實務技術", "items": ["PHP", "CodeIgniter 3 / 4", "MySQL", "RESTful API"] },
     { "title": "工具與品質", "items": ["Docker Compose", "Nginx", "Git", "Postman", "SonarQube", "GitHub Actions", "PHPUnit / Feature Test"] },
     { "title": "其他框架與公開專案", "items": ["Laravel", "JavaScript ES6+", "Vue 3", "Nuxt 3", "AngularJS", "Pinia", "Kendo UI", "DataTables", "TypeScript", "Python", "Google Apps Script", "Google Sheets", "IndexedDB", "Tkinter", "Canvas API"] }
   ],
   "githubRepositories": [
-    { "name": "line-ledger", "language": "JavaScript", "url": "https://github.com/kazory1115/line-ledger", "note": "LINE Bot、Apps Script JSON API 與 Vue LIFF 組成的帳戶制記帳系統。" },
-    { "name": "easy-crm", "language": "PHP", "url": "https://github.com/kazory1115/easy-crm", "note": "Vue 3 + Laravel 12 CRM MVP，涵蓋報價、訂單、客戶、庫存與報表。" },
-    { "name": "png-factory", "language": "Python", "url": "https://github.com/kazory1115/png-factory", "note": "結合 rembg、可逆遮罩筆刷與 GrabCut 精修的 Windows AI 去背工具。" },
-    { "name": "flie-site", "language": "PHP", "url": "https://github.com/kazory1115/flie-site", "note": "Laravel + Inertia 多使用者檔案平台，實作 quota、搜尋排序與混合分頁。" },
-    { "name": "web_quotation", "language": "Vue", "url": "https://github.com/kazory1115/web_quotation", "note": "以 Pinia、Dexie 與 IndexedDB 建立的報價管理前端原型。" },
-    { "name": "life-lineage", "language": "HTML", "url": "https://github.com/kazory1115/life-lineage", "note": "零相依的手機人生模擬器，具備動態 Canvas 家族樹與跨世代系統。" },
-    { "name": "novel", "language": "JavaScript", "url": "https://github.com/kazory1115/novel", "note": "Markdown 驅動的長篇小說閱讀器與 GitHub Pages 發布流程。" },
-    { "name": "mdViewer", "language": "Python", "url": "https://github.com/kazory1115/mdViewer", "note": "支援 GFM、多分頁拖放、多編碼與 Windows 檔案關聯的桌面閱讀器。" },
-    { "name": "yt-dlp-desktop", "language": "Python", "url": "https://github.com/kazory1115/yt-dlp-desktop", "note": "封裝格式策略、FFmpeg fallback 與即時進度回報的 Windows 下載 GUI。" }
+    { "name": "line-ledger", "language": "JavaScript", "url": "https://github.com/kazory1115/line-ledger", "note": "我以 LINE Bot、Apps Script JSON API 與 Vue LIFF 建立帳戶制記帳系統。" },
+    { "name": "easy-crm", "language": "PHP", "url": "https://github.com/kazory1115/easy-crm", "note": "我用 Vue 3 與 Laravel 建立 CRM MVP，串接報價、訂單、客戶、庫存與報表。" },
+    { "name": "png-factory", "language": "Python", "url": "https://github.com/kazory1115/png-factory", "note": "我結合 rembg、可逆遮罩筆刷與 GrabCut，實作 Windows 去背工具。" },
+    { "name": "flie-site", "language": "PHP", "url": "https://github.com/kazory1115/flie-site", "note": "我以 Laravel 與 Inertia 建立檔案平台，實作容量配額、搜尋排序與混合分頁。" },
+    { "name": "web_quotation", "language": "Vue", "url": "https://github.com/kazory1115/web_quotation", "note": "我以 Pinia、Dexie 與 IndexedDB 建立報價管理前端原型。" },
+    { "name": "life-lineage", "language": "HTML", "url": "https://github.com/kazory1115/life-lineage", "note": "我用原生 Web 技術建立人生模擬器，實作 Canvas 家族樹與跨世代狀態。" },
+    { "name": "novel", "language": "JavaScript", "url": "https://github.com/kazory1115/novel", "note": "我將 Markdown 內容接上長篇閱讀器與 GitHub Pages 發布流程。" },
+    { "name": "mdViewer", "language": "Python", "url": "https://github.com/kazory1115/mdViewer", "note": "我實作 Markdown 桌面閱讀器，支援 GFM、多分頁拖放、多編碼與檔案關聯。" },
+    { "name": "yt-dlp-desktop", "language": "Python", "url": "https://github.com/kazory1115/yt-dlp-desktop", "note": "我將格式策略、FFmpeg fallback 與即時進度封裝為 Windows 下載介面。" }
   ]
 }

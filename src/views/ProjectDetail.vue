@@ -8,7 +8,7 @@
 
       <article class="project-detail">
         <header class="detail-header">
-          <p class="card-kicker">{{ project.category }}</p>
+          <p class="card-kicker">{{ project.kind === 'work' ? '工作案例' : '公開作品' }} / {{ project.category }}</p>
           <h1>{{ project.title }}</h1>
           <div class="project-detail__meta">
             <span v-if="project.year">{{ project.year }} 年</span>
@@ -19,6 +19,9 @@
           </div>
         </header>
 
+        <p v-if="project.kind === 'work'" class="case-disclosure">
+          我以重述的流程與聚合結果說明工作，省略產品代號及內部資料。交付狀態、量測條件與限制依本頁說明。
+        </p>
         <ContentRenderer :blocks="project.content" />
 
         <div v-if="project.sourceUrl" class="project-action-row">
@@ -59,8 +62,10 @@ const { data: project, error, isLoading, reload } = useAsyncResource(
 </script>
 
 <style scoped>
+.case-disclosure { border-left: 2px solid var(--accent); padding-left: 1rem; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.8; }
 .project-detail {
-  max-width: 760px;
+  max-width: none;
+  width: 100%;
   margin-inline: auto;
 }
 

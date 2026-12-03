@@ -1,6 +1,6 @@
 # Kazory Profile
 
-A Vue 3 and Vite portfolio whose local content is stored as validated JSON. Views never import JSON directly: they consume asynchronous repository contracts, so a REST API and database can replace the local adapter without rewriting page components.
+I built this Vue 3 and Vite portfolio to document backend refactoring, performance work, LLM-assisted location analysis, and my agent workflow. I store local content as validated JSON. Views never import JSON directly: they consume asynchronous repository contracts, so a REST API and database can replace the local adapter without rewriting page components.
 
 ## Highlights
 
@@ -8,7 +8,9 @@ A Vue 3 and Vite portfolio whose local content is stored as validated JSON. View
 - Runtime validation for required fields, unique identities, enums, dates, and safe URLs
 - Repository-owned search, filters, facets, detail lookup, and article navigation
 - Structured content blocks rendered with Vue text bindings; no `v-html`
-- Draft content is excluded from public repository results by default
+- Draft content is excluded from public repository results and production assets
+- I write cases in the first person, keep employer names in my employment history, and omit product and internal module names from case narratives
+- Publication and deployment are separate: my report-generation experiment is local development, while the featured LLM case covers address and map-candidate analysis
 
 ## Architecture
 

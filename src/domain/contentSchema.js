@@ -4,6 +4,7 @@ const PROJECT_FIELDS = [
   'title',
   'year',
   'category',
+  'kind',
   'description',
   'technologies',
   'sourceUrl',
@@ -308,6 +309,9 @@ export const validateProject = (project, path = 'project') => {
   assertNonEmptyString(project.title, childPath(path, 'title'));
   assertNullableInteger(project.year, childPath(path, 'year'), { minimum: 0 });
   assertNonEmptyString(project.category, childPath(path, 'category'));
+  if (!['work', 'public'].includes(project.kind)) {
+    fail(childPath(path, 'kind'), 'must be either "work" or "public"');
+  }
   assertNonEmptyString(project.description, childPath(path, 'description'));
   assertStringArray(project.technologies, childPath(path, 'technologies'));
   assertNullableHttpsUrl(project.sourceUrl, childPath(path, 'sourceUrl'));

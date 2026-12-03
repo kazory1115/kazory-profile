@@ -13,7 +13,7 @@
     <footer class="site-footer">
       <div>
         <span class="eyebrow">{{ profile.englishName }}</span>
-        <strong>後端工程、系統重構與實作筆記。</strong>
+        <strong>{{ profile.title }}</strong>
       </div>
       <a v-if="profile.email" :href="`mailto:${profile.email}`">{{ profile.email }}</a>
     </footer>

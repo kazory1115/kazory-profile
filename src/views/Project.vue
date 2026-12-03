@@ -2,10 +2,9 @@
   <div class="page-shell">
     <section class="section-heading">
       <p class="eyebrow">專案案例</p>
-      <h1>專案與經歷</h1>
+      <h1>工作案例與公開作品</h1>
       <p class="page-lead">
-        由公開 repositories 與實務經驗整理而成，涵蓋全端系統、架構重構、資料流程、桌面工具與互動應用。
-        每個項目都標明已落地內容、工程取捨與目前邊界。
+        我將工作中的問題、判斷與驗證整理為案例，並另外展示公開作品。上線、MVP、本地開發與待驗收狀態依各案說明。
       </p>
     </section>
 
@@ -17,6 +16,14 @@
       :clearable="hasFilters"
       @clear="resetFilters"
     >
+      <label class="filter-item">
+        <span>來源</span>
+        <select v-model="activeKind" aria-label="來源">
+          <option value="All">全部來源</option>
+          <option value="work">工作案例</option>
+          <option value="public">公開作品</option>
+        </select>
+      </label>
       <label class="filter-item">
         <span>類型</span>
         <select v-model="activeCategory">
@@ -42,12 +49,16 @@
       <AsyncState v-if="isLoading && !result.items.length" />
       <AsyncState v-else-if="error" is-error :message="error.message" @retry="reload" />
 
-      <div v-else-if="result.items.length" class="project-list" :aria-busy="isLoading">
-        <ProjectListItem
-          v-for="project in result.items"
-          :key="project.id"
-          :project="project"
-        />
+      <div v-else-if="result.items.length" class="collection-groups" :aria-busy="isLoading">
+        <section v-for="group in projectGroups" :key="group.kind" :id="`${group.kind}-projects`" class="collection-group">
+          <div class="section-heading">
+            <h2>{{ group.title }}</h2>
+            <p class="page-lead">{{ group.description }}</p>
+          </div>
+          <div class="project-list">
+            <ProjectListItem v-for="project in group.items" :key="project.id" :project="project" />
+          </div>
+        </section>
       </div>
 
       <div v-else class="empty-state">
@@ -61,7 +72,7 @@
       <div class="section-heading">
         <p class="eyebrow">程式碼儲存庫</p>
         <h2>公開專案項目</h2>
-        <p class="page-lead">從公開 repositories 中篩選較完整、可閱讀與可驗證的作品。</p>
+        <p class="page-lead">我將公開作品的程式碼集中在這裡，方便接續閱讀實作。</p>
       </div>
 
       <AsyncState v-if="siteLoading" />
@@ -86,7 +97,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import AsyncState from '../components/common/AsyncState.vue';
 import FilterToolbar from '../components/common/FilterToolbar.vue';
 import ProjectListItem from '../components/content/ProjectListItem.vue';
@@ -101,14 +113,19 @@ const emptyResult = {
   facets: { categories: [], technologies: [], statuses: [] },
 };
 
+const route = useRoute();
+const kindFromRoute = () => ['work', 'public'].includes(route.query.kind) ? route.query.kind : 'All';
+const activeKind = ref(kindFromRoute());
+watch(() => route.query.kind, () => { activeKind.value = kindFromRoute(); });
 const query = ref('');
 const activeCategory = ref('All');
 const activeTechnology = ref('All');
 
 const { data: result, error, isLoading, reload } = useRepositoryList(
-  [query, activeCategory, activeTechnology],
+  [query, activeKind, activeCategory, activeTechnology],
   () => projectRepository.list({
     q: query.value,
+    kind: activeKind.value === 'All' ? undefined : activeKind.value,
     category: activeCategory.value === 'All' ? undefined : activeCategory.value,
     technology: activeTechnology.value === 'All' ? undefined : activeTechnology.value,
   }),
@@ -126,17 +143,26 @@ const categories = computed(() => result.value.facets.categories ?? []);
 const technologies = computed(() => result.value.facets.technologies ?? []);
 const repositories = computed(() => site.value?.githubRepositories ?? []);
 const hasFilters = computed(
-  () => Boolean(query.value.trim()) || activeCategory.value !== 'All' || activeTechnology.value !== 'All',
+  () => Boolean(query.value.trim()) || activeKind.value !== 'All' || activeCategory.value !== 'All' || activeTechnology.value !== 'All',
 );
+
+const projectGroups = computed(() => [
+  { kind: 'work', title: '工作案例', description: '我以問題、方案與驗證描述工作經驗，並在各案說明交付或本地開發進度。' },
+  { kind: 'public', title: '公開作品', description: '我提供公開程式碼，並說明每個作品的完成度與驗收範圍。' },
+].map((group) => ({ ...group, items: result.value.items.filter((project) => project.kind === group.kind) }))
+  .filter((group) => group.items.length));
 
 const resetFilters = () => {
   query.value = '';
+  activeKind.value = 'All';
   activeCategory.value = 'All';
   activeTechnology.value = 'All';
 };
 </script>
 
 <style scoped>
+.collection-groups { display: grid; gap: 3rem; }
+.collection-group { min-width: 0; }
 .collection-results {
   margin-top: 1.5rem;
 }

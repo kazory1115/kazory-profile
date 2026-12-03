@@ -13,9 +13,6 @@
           <div class="article-detail__meta">
             <span>{{ article.publishedAt }}</span>
             <span>閱讀約 {{ article.readingMinutes }} 分鐘</span>
-            <span class="article-status" :class="`status--${article.status}`">
-              {{ statusLabels[article.status] }}
-            </span>
           </div>
           <p class="body-copy">{{ article.excerpt }}</p>
           <div class="tag-list">
@@ -72,7 +69,6 @@ import ContentRenderer from '../components/content/ContentRenderer.vue';
 import { useAsyncResource } from '../composables/useAsyncResource.js';
 import { writingRepository } from '../repositories/index.js';
 
-const statusLabels = { published: '已發布', draft: '草稿' };
 const route = useRoute();
 const articleSlug = computed(() => String(route.params.slug ?? ''));
 const { data: detail, error, isLoading, reload } = useAsyncResource(
@@ -87,19 +83,11 @@ const nextArticle = computed(() => detail.value?.navigation?.next ?? null);
 
 <style scoped>
 .article-detail {
-  max-width: 760px;
+  max-width: none;
+  width: 100%;
   margin-inline: auto;
 }
 
-.article-status {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.status--published { color: var(--success); }
-.status--draft { color: var(--warning); }
 .article-pagination__item--next { text-align: right; }
 .article-pagination__item--empty { opacity: 0.45; pointer-events: none; }
 </style>

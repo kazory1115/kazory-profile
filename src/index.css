@@ -24,7 +24,7 @@
   /* Text - High Contrast Pure White & Silver */
   --text:           #ffffff;
   --text-secondary: #d4d4d4;
-  --muted:          #737373;
+  --muted:          #949494;
 
   /* Accent — Vibrant Royal Blue */
   --accent:         #3b82f6;
@@ -78,7 +78,7 @@
   /* Text - High Contrast Pure Black & Charcoal */
   --text:           #000000;
   --text-secondary: #262626;
-  --muted:          #8e8e8e;
+  --muted:          #6b6b6b;
 
   /* Accent — Vibrant Royal Blue */
   --accent:         #2563eb;
@@ -210,7 +210,7 @@ h4 {
 
 code,
 .mono {
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', 'Courier New', monospace;
 }
 
 ::selection {

@@ -10,15 +10,15 @@
     "readingMinutes": 2,
     "featuredRank": null,
     "content": [
-      { "type": "heading", "level": 2, "text": "Problem Statement" },
-      { "type": "paragraph", "text": "很多人說要抽 Service，但如果沒有明確邊界，只是把 Controller 裡的流程搬家，最後只會得到另一個更大的 Service。" },
+      { "type": "heading", "level": 2, "text": "我遇到的問題" },
+      { "type": "paragraph", "text": "我整理 Service Layer 時，會先界定責任，避免只是將 Controller 流程搬家，最後又得到另一個更大的 Service。" },
       { "type": "quote", "text": "Service 應負責商業流程編排，而不是同時吞下查詢細節、格式轉換、權限判斷與所有例外處理。" },
-      { "type": "heading", "level": 2, "text": "Design Approach" },
+      { "type": "heading", "level": 2, "text": "我的拆分方式" },
       { "type": "list", "ordered": false, "items": ["找出真正跨 Model、跨流程的商業規則。", "用 use case 命名，例如 CreateQuoteService。", "讓 transaction 邊界由 application service 掌握。", "避免 CommonService、BaseService 這類容易失控的容器。"] },
-      { "type": "heading", "level": 2, "text": "Implementation Notes" },
-      { "type": "paragraph", "text": "Controller 只負責接收輸入與回傳結果，Service 編排流程，Repository 專注資料存取。" },
+      { "type": "heading", "level": 2, "text": "我如何界定責任" },
+      { "type": "paragraph", "text": "我讓 Controller 接收輸入與回傳結果，Service 編排流程，Repository 專注資料存取。" },
       { "type": "code", "language": "php", "code": "$result = $createQuoteService->execute($command);\nreturn $this->respondCreated($result);" },
-      { "type": "paragraph", "text": "這樣拆分的價值不是檔案變多，而是需求變更時能快速判斷應該修改哪一層。" }
+      { "type": "paragraph", "text": "我用這樣的拆分，讓需求改變時能判斷要修改哪一層；目前仍保留為草稿，待補完整案例。" }
     ]
   },
   {
@@ -27,18 +27,20 @@
     "publishedAt": "2026-03-22",
     "category": "效能優化",
     "status": "published",
-    "excerpt": "大量資料與壓縮檔處理真正要拆的是批次、檔案步驟與流程責任，而不是只調整 PHP 設定。",
+    "excerpt": "我處理大型打包時，優先拆開批次、產檔與壓縮責任，讓失敗與進度可被追查。",
     "tags": ["Batch", "Export", "Performance"],
     "readingMinutes": 2,
-    "featuredRank": 1,
+    "featuredRank": null,
     "content": [
-      { "type": "heading", "level": 2, "text": "Root Cause" },
-      { "type": "paragraph", "text": "Timeout 只是症狀，背後通常伴隨一次全撈、大量 join、檔案 I/O 堆疊，以及 request 長時間佔住 worker。" },
-      { "type": "heading", "level": 2, "text": "Recommended Flow" },
+      { "type": "heading", "level": 2, "text": "我先找瓶頸" },
+      { "type": "paragraph", "text": "我處理 timeout 時，會分開看一次全撈、重複查詢、檔案 I/O 及長時間占住 worker 的位置，先找出真正需要拆開的階段。" },
+      { "type": "heading", "level": 2, "text": "我採用的處理順序" },
       { "type": "list", "ordered": true, "items": ["查詢資料並依固定大小分批。", "將結果寫入暫存檔。", "完成後再壓縮。", "記錄狀態並提供下載。"] },
-      { "type": "paragraph", "text": "資料量再大一點時，應直接評估 queue / worker，讓每段可觀測、可重試。" },
-      { "type": "heading", "level": 2, "text": "Operational Notes" },
-      { "type": "paragraph", "text": "Windows / Linux 路徑差異、中文檔名與暫存檔清理策略，都應在一開始設計好。批次大小也需要依記憶體尖峰與查詢時間實測。" }
+      { "type": "paragraph", "text": "我會依單段工作量評估 queue／worker，同時要求每段能看見進度與失敗原因。背景執行本身不會消除單段的記憶體負擔。" },
+      { "type": "heading", "level": 2, "text": "我會額外確認的事情" },
+      { "type": "paragraph", "text": "我會一併檢查作業系統路徑、中文檔名及暫存清理，批次大小則依記憶體尖峰與查詢時間調整。" },
+      { "type": "heading", "level": 2, "text": "實務案例與我的判斷" },
+      { "type": "paragraph", "text": "我曾將整批打包拆為準備、產檔、搬檔、壓縮、狀態與下載，讓使用者沿用同一個按鈕。主要改寫及自動回歸由 Agent 執行，我決定流程並檢查產物。我已交付上線，且曾成功下載約 3 GB ZIP，但沒有同條件的前後耗時及並行對照。" }
     ]
   },
   {
@@ -47,19 +49,19 @@
     "publishedAt": "2026-03-14",
     "category": "即時通訊",
     "status": "published",
-    "excerpt": "如果需求只是伺服器單向更新，SSE 常比 WebSocket 更直接；真正需要雙向互動時再承擔額外複雜度。",
+    "excerpt": "我先確認事件方向、頻率與斷線後的期待行為，再評估 SSE、WebSocket 或輪詢。",
     "tags": ["SSE", "WebSocket", "Realtime"],
     "readingMinutes": 2,
-    "featuredRank": 2,
+    "featuredRank": null,
     "content": [
-      { "type": "heading", "level": 2, "text": "Decision Rule" },
-      { "type": "paragraph", "text": "先確認需求是否真的需要雙向溝通。" },
+      { "type": "heading", "level": 2, "text": "我先確認事件方向" },
+      { "type": "paragraph", "text": "我先確認需求是否真的需要雙向溝通。" },
       { "type": "table", "headers": ["情境", "建議"], "rows": [["進度、通知、log stream", "SSE"], ["聊天、協作、即時遊戲", "WebSocket"], ["偶爾更新", "Polling 也可能足夠"]] },
-      { "type": "heading", "level": 2, "text": "Trade-offs" },
-      { "type": "paragraph", "text": "WebSocket 更有彈性，但連線管理、狀態同步與重連策略也更複雜。需求沒到那個程度，不需要先把系統做重。" },
+      { "type": "heading", "level": 2, "text": "我會考慮的取捨" },
+      { "type": "paragraph", "text": "我會先評估需求及維運成本。WebSocket 更有彈性，但連線管理、狀態同步與重連策略也更複雜。需求沒到那個程度，不需要先把系統做重。" },
       { "type": "code", "language": "js", "code": "const stream = new EventSource('/events');\nstream.onmessage = ({ data }) => console.log(JSON.parse(data));" },
-      { "type": "heading", "level": 2, "text": "Practical Notes" },
-      { "type": "paragraph", "text": "選型前先寫出事件方向、頻率、資料量與斷線後的期待行為，答案通常就會清楚很多。" }
+      { "type": "heading", "level": 2, "text": "我的選型前提" },
+      { "type": "paragraph", "text": "我在選型前先寫出事件方向、頻率、資料量與斷線後的期待行為，答案通常就會清楚很多。" }
     ]
   },
   {
@@ -68,19 +70,119 @@
     "publishedAt": "2026-03-02",
     "category": "開發流程",
     "status": "published",
-    "excerpt": "Docker 不只是方便啟動，而是讓環境、README 與部署流程有一致基準。",
+    "excerpt": "我把 Docker、環境說明及啟動流程一起維護，讓自己或接手的人能重現開發環境。",
     "tags": ["Docker", "DX", "Laravel"],
     "readingMinutes": 2,
+    "featuredRank": null,
+    "content": [
+      { "type": "heading", "level": 2, "text": "我先準備的環境" },
+      { "type": "paragraph", "text": "我至少準備 app、db、web server 與環境變數說明，讓接手的人不用依賴口頭交接就能啟動。" },
+      { "type": "code", "language": "text", "code": "project/\n├── compose.yaml\n├── .env.example\n├── docker/\n└── README.md" },
+      { "type": "heading", "level": 2, "text": "我為什麼一起維護說明" },
+      { "type": "paragraph", "text": "我也會遇到隔幾個月就忘記如何啟動專案的情況，因此把可重現的環境及說明視為作品的一部分。" },
+      { "type": "heading", "level": 2, "text": "我會寫進文件的內容" },
+      { "type": "list", "ordered": false, "items": ["可直接複製的 .env.example", "ports 與 volume 用途", "啟動、停止、重建與 migration 指令", "最小資料初始化方式", "常見問題與平台差異"] },
+      { "type": "paragraph", "text": "我在開發期間就維護 README，讓它能實際支持啟動、測試與交付。" }
+    ]
+  },
+  {
+    "slug": "index-order-and-excel-regression",
+    "title": "加索引後，為什麼 Excel 列序與浮點結果改變？",
+    "publishedAt": "2026-12-03",
+    "category": "效能與資料一致性",
+    "status": "published",
+    "excerpt": "我在 API 優化回歸中抓到輸出差異，因此把排序、數值與下載產物一併列為完成條件。",
+    "tags": ["MySQL", "Regression", "Excel"],
+    "readingMinutes": 4,
+    "featuredRank": 1,
+    "content": [
+      { "type": "heading", "level": 2, "text": "問題：查詢變少，報表卻不同" },
+      { "type": "paragraph", "text": "我將 API 批次化並加入索引後，第一輪回歸發現 Excel 列序與儀表板浮點末位改變。查詢數雖然下降，使用者卻可能拿到不同報表。我要求維持原輸出，請 Agent 說明修法後重跑。" },
+      { "type": "heading", "level": 2, "text": "我的判斷與取捨" },
+      { "type": "paragraph", "text": "未明確排序的查詢可能隨掃描方式改變順序，浮點累加也會受運算次序影響。我選擇移除造成差異的索引，再替匯出指定排序，沒有以忽略末位差異的方式通過驗收。這是當次取捨，不代表所有索引都該移除。" },
+      { "type": "paragraph", "text": "另一個風險是共用表的數字 ID 可能在不同頁面重複。我補充這個業務結構，要求預載及批次更新的鍵包含所需頁面與階段，避免更快地取錯資料。" },
+      { "type": "heading", "level": 2, "text": "我與 Agent 各自負責什麼" },
+      { "type": "paragraph", "text": "我指定範圍、選擇方案、準備或重新匯入資料，並操作 UI、看 API 與 Excel。主要程式改寫、差異分析及自動比對由 Agent 執行，總回歸交給獨立工作階段。" },
+      { "type": "heading", "level": 2, "text": "驗證要對到使用者的產物" },
+      { "type": "list", "ordered": true, "items": ["相同資料重新匯入前後版，分開讀取、寫入及專案複製情境。", "比較 API 回應及寫入紀錄，時間戳與自增 ID 另行判讀，不任意放寬資料欄位。", "兩份 Excel 全工作表逐格比對，連同列序一起檢查。", "預期修正的錯接列為明確例外，不把所有差異都解釋成效能改善。"] },
+      { "type": "heading", "level": 2, "text": "結果與限制" },
+      { "type": "paragraph", "text": "2026-11-27 本機第二輪，40 個讀取情境查詢 36,415 → 1,268，27 個寫入情境 13,837 → 3,508，API 與兩份 Excel 比對一致。我已交付改善上線，但這是本機查詢量；索引 rollback 未測，也缺正式全站的延遲對照。" },
+      { "type": "paragraph", "text": "我沒有完整保留人工抽驗清單，也沒有在這次寫作中重跑當時的系統；上述結果只沿用當次回歸的範圍。" }
+    ]
+  },
+  {
+    "slug": "llm-http-200-report-failure",
+    "title": "LLM 回 HTTP 200，為什麼報告仍然失敗？",
+    "publishedAt": "2026-12-03",
+    "category": "本地開發筆記",
+    "status": "published",
+    "excerpt": "本地開發筆記：我把傳輸、完整性、契約與文件生成分開檢查，避免收到回應就當成報告成功。",
+    "tags": ["LLM", "Validation", "Cost"],
+    "readingMinutes": 4,
+    "featuredRank": null,
+    "content": [
+      { "type": "heading", "level": 2, "text": "目前進度：本地開發，尚未上線" },
+      { "type": "paragraph", "text": "這篇記錄我在本地開發分析與 Word 報告流程時遇到的問題。流程尚未部署，我不把這些開發與修正經驗當作正式上線成果。" },
+      { "type": "heading", "level": 2, "text": "我遇到的問題" },
+      { "type": "paragraph", "text": "我曾收到 HTTP 200，但模型輸出因 token 上限截斷；也遇過逾時、契約與頁面版本不一致，以及 Word 內容與排版問題。只看 HTTP 狀態，無法判斷失敗在哪裡，重試也可能再次付費。" },
+      { "type": "heading", "level": 2, "text": "我的判斷：同一次分析，交付兩種報告" },
+      { "type": "paragraph", "text": "我要求網頁與 Word 共用成功結果，GET、重新整理及狀態查詢不觸發新分析。失敗保留前次成功報告，能取得的用量先保存，未知 token 或費率不填成零。主要改寫與自動測試由 Agent 執行，我查看頁面與文件後提出修正。" },
+      { "type": "heading", "level": 2, "text": "我如何分段診斷" },
+      { "type": "table", "headers": ["檢查階段", "我會確認的問題"], "rows": [["傳輸", "是否逾時，或已收到回應？"], ["完整性", "輸出有沒有截斷？"], ["JSON 與契約", "能否解析，欄位及型別是否符合需求？"], ["保存與狀態", "成功結果是否保存，工作有沒有重複執行？"], ["文件生成", "Word 能否產出，內容及版面是否可讀？"]] },
+      { "type": "paragraph", "text": "我要求輸入保留未答、跳答及零值的差異。減少重複文字雖可縮短輸入，改格式後仍要重新看模型品質，不能只確認 JSON 可解析。" },
+      { "type": "heading", "level": 2, "text": "我如何檢查用途與限制" },
+      { "type": "paragraph", "text": "我檢視實際 Word，要求分析能支持後續行動、推論有回覆依據，數值比較核對單位與期間。這是我在開發中的驗收方向，沒有量化的品質提升比例。" },
+      { "type": "paragraph", "text": "我使用本地頁面及文件檢查結果，並要求 fake transport 驗證權限、用量與既有結果。這些不等於完整模型品質或成本驗收，尚未取得完整對照。" },
+      { "type": "paragraph", "text": "我曾建立離線子代理測試模式，後來要求移除；它只屬於歷史實驗，不代表已完成多模型 benchmark。" }
+    ]
+  },
+  {
+    "slug": "agent-replanning-decision-history",
+    "title": "Agent 重新規劃時，如何避免再次採用被否決的規則？",
+    "publishedAt": "2026-12-03",
+    "category": "Agent 工作流程",
+    "status": "published",
+    "excerpt": "我曾遇到 Agent 重新採用已否決的規則，因此分開保存事實、推論與決定，保留廢棄理由及替代方案。",
+    "tags": ["Agent", "Context", "Decision Log"],
+    "readingMinutes": 4,
     "featuredRank": 3,
     "content": [
-      { "type": "heading", "level": 2, "text": "Minimum Setup" },
-      { "type": "paragraph", "text": "至少要有 app、db、web server 與 env 說明，讓另一個工程師不靠口頭說明也能把專案跑起來。" },
-      { "type": "code", "language": "text", "code": "project/\n├── compose.yaml\n├── .env.example\n├── docker/\n└── README.md" },
-      { "type": "heading", "level": 2, "text": "Why It Matters" },
-      { "type": "paragraph", "text": "很多 side project 不是不能做，而是幾個月後自己都忘了怎麼啟動。沒有一致骨架，作品就很難累積。" },
-      { "type": "heading", "level": 2, "text": "What I Include" },
-      { "type": "list", "ordered": false, "items": ["可直接複製的 .env.example", "ports 與 volume 用途", "啟動、停止、重建與 migration 指令", "最小資料初始化方式", "常見問題與平台差異"] },
-      { "type": "paragraph", "text": "README 不是完成後才補的裝飾，而是開發介面的一部分。" }
+      { "type": "heading", "level": 2, "text": "問題：刪掉舊規則，Agent 仍可能把它推回來" },
+      { "type": "paragraph", "text": "我迭代自訂開發 skill 時，曾遇到 Agent 把舊程式行為當成需求、重新採用被推翻的規則、狀態文件過長，以及規則找不到實作位置。這讓我發現，只留下最新方案會丟失「為什麼不能那樣做」的上下文。" },
+      { "type": "heading", "level": 2, "text": "我的判斷與分工" },
+      { "type": "paragraph", "text": "我要求區分程式事實、未確認推論、需求決定及未決問題，並保留已否決規則的原因與替代方案。我安排主控、實作及獨立驗收，Agent 執行主要 skill 改寫與自動檢查，我再依實際產物要求修正。" },
+      { "type": "heading", "level": 2, "text": "如何保存決策" },
+      { "type": "paragraph", "text": "我用穩定編號連結來源、狀態、理由、替代規則及實作／測試。契約保存有效規則，狀態文件保留目前任務及驗證，決策紀錄保存沿革，交接索引則讓下一個工作階段知道先讀什麼。" },
+      { "type": "code", "language": "text", "code": "我用以下合成示例說明\nR-01｜廢棄：舊程式行為直接視為需求\n原因：只觀察到現況，未取得需求決定\n替代 R-02｜未確認推論需先標記與求證\n驗收：新任務、實作與測試均連回有效規則" },
+      { "type": "heading", "level": 2, "text": "重新規劃與驗收的順序" },
+      { "type": "list", "ordered": true, "items": ["回讀目前有效規則及相關廢棄決策，重新確認程式事實是否仍成立。", "需求改變時記錄理由與替代關係，同步有效任務；需要回退的改動另列工作。", "實作後依契約與相同資料驗收 API／Excel，獨立驗收工作階段再核對產物。", "我查看實際結果，要求收斂超出本輪範圍的重複與冗餘設計，再更新交接。"] },
+      { "type": "heading", "level": 2, "text": "取捨、驗證與限制" },
+      { "type": "paragraph", "text": "保留歷史會增加文件維護量，所以我把有效規則、目前任務與決策沿革分開。當時的 skill validator 通過，實際任務也有跨階段接手與回歸；但我沒有同任務對照，不能宣稱已量化降低 token 或返工率。" },
+      { "type": "paragraph", "text": "我把這些經驗定位為個人 Agent 協作與上下文管理，不延伸宣稱大規模自主代理系統的長期維運能力。" }
+    ]
+  },
+  {
+    "slug": "llm-location-validation",
+    "title": "LLM 判斷地圖地址時，我如何區分成功、精度與正確性？",
+    "publishedAt": "2026-12-03",
+    "category": "LLM 應用工程",
+    "status": "published",
+    "excerpt": "我在多語地址與候選判斷中保留原文、定位層級及估算依據，並以 API 重跑檢查一致性。",
+    "tags": ["LLM", "Maps", "Validation"],
+    "readingMinutes": 4,
+    "featuredRank": 2,
+    "content": [
+      { "type": "heading", "level": 2, "text": "我遇到的問題：有座標，也可能找錯地方" },
+      { "type": "paragraph", "text": "地圖服務可能只找到行政區，也可能把同名場站排在前面。我不能只因 API 回傳成功或模型選出候選，就把結果當成精確地址。" },
+      { "type": "heading", "level": 2, "text": "我的判斷：把三個問題分開" },
+      { "type": "table", "headers": ["問題", "我會檢查的內容"], "rows": [["請求成功", "是否完成解析與回傳，是否符合輸出結構？"], ["定位精度", "找到門牌、場站、道路，還是只有行政區？"], ["地理正確性", "實際位置是否符合原始地址，是否有獨立依據？"]] },
+      { "type": "paragraph", "text": "我要求使用證據充分的最細位置，資料不足時保留估算與未核實標記。我不接受為了提高成功率而放寬驗證、硬編碼答案，或固定選較粗的位置。" },
+      { "type": "heading", "level": 2, "text": "我讓 LLM 做什麼、程式做什麼" },
+      { "type": "paragraph", "text": "我先保留地址的數字、門牌及識別資訊，再依語系拆解與搜尋。候選有歧義時，LLM 協助判斷語意；候選索引、座標、輸出結構與引用範圍仍交由程式驗證。主要改寫與自動測試由 Agent 執行，我負責需求、方案及失敗案例回饋。" },
+      { "type": "heading", "level": 2, "text": "我如何檢查重跑與用量" },
+      { "type": "paragraph", "text": "當時有 149 項相關測試。我針對兩筆相同輸入要求重跑完整 API，距離及精度回報一致。同時我讓地址分析、路徑查詢與證據產出的耗時分開，重試及失敗前的消耗歸回原筆資料，保留模型、呼叫數與去重後用量。" },
+      { "type": "heading", "level": 2, "text": "結果與我仍保留的限制" },
+      { "type": "paragraph", "text": "地址分析功能已交付上線，但兩筆重跑只支持一致性，不證明地理位置必然正確。我尚未取得獨立地理基準，也沒有相同資料集的正式命中率、費用或耗時對照，因此不寫準確率或成本降幅。" }
     ]
   }
 ]

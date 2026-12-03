@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { publicContentPlugin } from '../scripts/public-content-plugin.mjs';
 
 import {
   ContentValidationError,
@@ -20,6 +21,7 @@ import {
 const projectFixtures = [
   {
     id: 'project-beta',
+    kind: 'work',
     slug: 'beta-api',
     title: 'Beta API',
     year: 2025,
@@ -37,6 +39,7 @@ const projectFixtures = [
   },
   {
     id: 'project-alpha',
+    kind: 'public',
     slug: 'alpha-interface',
     title: 'Alpha Interface',
     year: 2026,
@@ -58,6 +61,7 @@ const projectFixtures = [
   },
   {
     id: 'project-draft',
+    kind: 'public',
     slug: 'delta-prototype',
     title: 'Delta Prototype',
     year: null,
@@ -72,6 +76,7 @@ const projectFixtures = [
   },
   {
     id: 'project-gamma',
+    kind: 'public',
     slug: 'gamma-data',
     title: 'Gamma Data',
     year: 2024,
@@ -646,4 +651,116 @@ test('singleton repositories load and validate the shipped JSON content', async 
   assert.ok(site.resume.workExperience.length > 0);
   assert.ok(site.resume.education.length > 0);
   assert.ok(site.resume.certifications.length > 0);
+});
+
+test('project kinds are validated, mapped and filtered independently of source URLs', async () => {
+  const repository = createProjectRepository(projectFixtures);
+  const work = await repository.list({ kind: 'work', featured: true });
+  assert.deepEqual(slugs(work.items), ['beta-api']);
+  assert.equal(work.items[0].kind, 'work');
+  assertSummary(work.items[0]);
+
+  const publicItems = await repository.list({ kind: 'public' });
+  assert.deepEqual(slugs(publicItems.items), ['alpha-interface', 'gamma-data']);
+  assert.equal(publicItems.items[0].sourceUrl, null, 'kind must not be inferred from a source URL');
+  assert.deepEqual(facetCounts(publicItems.facets.kinds), { public: 2, work: 1 });
+  assert.deepEqual(slugs((await repository.list({ kind: 'public', technology: 'Node.js' })).items), ['gamma-data']);
+  assert.equal((await repository.list({ kind: 'public', q: 'draft marker' })).total, 0);
+
+  for (const kind of [null, '', 'company', 1]) {
+    assert.throws(() => validateProject({ ...projectFixtures[0], kind }), ContentValidationError);
+  }
+  const { kind: _kind, ...withoutKind } = projectFixtures[0];
+  assert.throws(() => validateProject(withoutKind), ContentValidationError);
+});
+
+test('shipped homepage selections separate work from public projects and preserve legacy identities', async () => {
+  const work = await projectRepository.list({ kind: 'work', featured: true, limit: 3 });
+  const publicItems = await projectRepository.list({ kind: 'public', featured: true, limit: 3 });
+  assert.deepEqual(slugs(work.items), ['cfp-api-performance', 'xlsx-template-streaming', 'llm-location-analysis']);
+  assert.ok(publicItems.items.length >= 2 && publicItems.items.length <= 3);
+  assert.ok(publicItems.items.every((item) => item.kind === 'public' && item.sourceUrl?.startsWith('https://github.com/')));
+
+  const legacyProjects = {
+    '1': 'easy-crm', '2': 'codeigniter-3-to-4', '3': 'large-export-workflow',
+    '5': 'line-ledger', '6': 'png-factory', '7': 'file-platform', '8': 'quote-os',
+    '9': 'life-lineage', '10': 'novel-reader', '11': 'markdown-viewer',
+  };
+  for (const [id, slug] of Object.entries(legacyProjects)) {
+    assert.equal((await projectRepository.getById(id))?.slug, slug);
+    assert.equal((await projectRepository.getBySlug(slug))?.id, id);
+  }
+  for (const slug of ['avoid-timeout-in-large-export', 'sse-vs-websocket-notes', 'minimum-docker-setup-for-side-projects']) {
+    assert.equal((await writingRepository.getBySlug(slug)).item?.slug, slug);
+  }
+  const draftSlug = 'service-layer-in-ci-refactor';
+  assert.equal((await writingRepository.getBySlug(draftSlug)).item, null);
+  const published = await writingRepository.list();
+  assert.ok(published.items.every((item) => item.status === 'published' && item.slug !== draftSlug));
+  for (const { slug } of published.items) {
+    const detail = await writingRepository.getBySlug(slug);
+    assert.ok(Object.values(detail.navigation).every((item) => !item || item.status === 'published'));
+  }
+});
+
+
+test('production content excludes drafts from the asset payload and leaves other JSON alone', () => {
+  const plugin = publicContentPlugin();
+  assert.equal(plugin.apply, 'build');
+  assert.equal(plugin.enforce, 'pre');
+  plugin.configResolved({ root: '/portfolio' });
+  for (const name of ['projects', 'writings']) {
+    const result = plugin.transform(JSON.stringify([{ status: 'published', slug: 'visible' }, { status: 'draft', slug: 'hidden' }]), `/portfolio/src/content/${name}.json`);
+    assert.deepEqual(JSON.parse(result.code), [{ status: 'published', slug: 'visible' }]);
+  }
+  assert.equal(plugin.transform('{"unchanged":true}', '/portfolio/src/content/site.json'), null);
+  assert.equal(plugin.transform('arbitrary code', '/portfolio/src/main.js'), null);
+});
+
+
+test('public narratives use my voice and omit internal names while retaining resume employers', async () => {
+  const [projects, writings, site] = await Promise.all([
+    projectRepository.list(), writingRepository.list(), siteRepository.get(),
+  ]);
+  assert.deepEqual(site.resume.workExperience.map((item) => item.organization), ['成創永續股份有限公司', '紅崴科技股份有限公司']);
+  const { resume, ...siteCopy } = site;
+  const visible = [JSON.stringify(siteCopy), ...resume.workExperience.map(({ organization: _organization, ...copy }) => JSON.stringify(copy))];
+  for (const summary of projects.items) {
+    const item = await projectRepository.getById(summary.id);
+    // Legacy identity fields remain for URL compatibility; they are not display copy.
+    const { id: _id, slug: _slug, ...copy } = item;
+    visible.push(JSON.stringify(copy));
+    assert.match(item.content.find((block) => block.type === 'paragraph').text, /我/);
+  }
+  for (const summary of writings.items) {
+    const { item } = await writingRepository.getBySlug(summary.slug);
+    const { slug: _slug, ...copy } = item;
+    visible.push(JSON.stringify(copy));
+    assert.match(item.content.find((block) => block.type === 'paragraph').text, /我/);
+  }
+  assert.doesNotMatch(visible.join('\n'), /\b(?:CFP|GHG|GP|ECIC|SCM|CarbonMate)\b|成創永續|紅崴科技|本人補述|本人確認|均已上線/iu);
+});
+
+test('location analysis is featured independently of the local report experiment', async () => {
+  const map = await projectRepository.getById('16');
+  assert.equal(map.slug, 'llm-location-analysis');
+  assert.match(map.title, /地圖/);
+  assert.equal(map.featuredRank, 3);
+  assert.doesNotMatch(JSON.stringify(map.content), /DOCX|Word|問卷/);
+  assert.match(JSON.stringify(map.content), /地理正確性/);
+  assert.match(JSON.stringify(map.content), /尚未取得獨立/);
+
+  const report = await projectRepository.getById('14');
+  assert.equal(report.slug, 'questionnaire-llm-report', 'preserve the previous URL');
+  assert.equal(report.featuredRank, null);
+  assert.match(report.description, /本地開發中，尚未上線/);
+  assert.doesNotMatch(JSON.stringify(report.content), /功能已上線|交付上線/);
+
+  const article = (await writingRepository.getBySlug('llm-http-200-report-failure')).item;
+  assert.match(article.category, /本地開發/);
+  assert.equal(article.featuredRank, null);
+  assert.doesNotMatch(JSON.stringify(article.content), /功能已上線|交付上線/);
+  const featured = await writingRepository.list({ featured: true });
+  assert.ok(featured.items.some((item) => item.slug === 'llm-location-validation'));
+  assert.ok(!featured.items.some((item) => item.slug === article.slug));
 });

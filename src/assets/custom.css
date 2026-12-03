@@ -79,7 +79,7 @@
 }
 
 .brand-mark__role {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.65rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -127,7 +127,7 @@
 /* Eyebrow label */
 .eyebrow,
 .card-kicker {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -160,7 +160,7 @@
 }
 
 .writing-item__date {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.85rem;
   color: var(--muted);
   font-weight: 500;
@@ -186,7 +186,7 @@
 }
 
 .writing-item__category {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -217,7 +217,7 @@
 }
 
 .project-item__year {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.875rem;
   color: var(--muted);
   font-weight: 500;
@@ -247,7 +247,7 @@
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.7;
-  max-width: 720px;
+  max-width: none;
 }
 
 .project-item__meta {
@@ -259,7 +259,7 @@
 }
 
 .project-item__category {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -278,7 +278,7 @@
 
 .badge,
 .tag-list span {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--text-secondary);
   background: none;
@@ -375,7 +375,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -410,7 +410,7 @@
 }
 
 .summary-list__item span {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -477,7 +477,7 @@
 }
 
 .repo-item__name {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text);
@@ -496,7 +496,7 @@
 }
 
 .repo-item__lang {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -519,7 +519,7 @@
 }
 
 .journey-item__period {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.8rem;
   color: var(--muted);
   margin-top: 0.15rem;
@@ -557,7 +557,7 @@
 }
 
 .skill-category__title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -583,7 +583,7 @@
 .detail-shell {
   display: grid;
   gap: 1.5rem;
-  max-width: 720px;
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -606,7 +606,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -630,7 +630,7 @@
 }
 
 .article-pagination__item span {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.7rem;
   color: var(--muted);
   text-transform: uppercase;
@@ -721,7 +721,7 @@
 }
 
 .filter-item > span {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -748,7 +748,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -758,7 +758,7 @@
   border: 0;
   background: none;
   color: var(--accent);
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.72rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -804,7 +804,7 @@
 }
 
 .site-footer a {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
   font-size: 0.8rem;
   color: var(--muted);
   text-decoration: none;
@@ -918,3 +918,38 @@
     gap: 1rem;
   }
 }
+
+/* Portfolio evidence and reading hierarchy. Keep the existing minimal layout. */
+.project-item__kind {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--accent-strong);
+  font-size: 0.7rem;
+}
+.project-item__main,
+.writing-item > *,
+.detail-shell,
+.project-detail,
+.article-detail {
+  min-width: 0;
+}
+.project-item__title,
+.writing-item__title {
+  line-height: 1.55;
+}
+.detail-header h1 {
+  font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.section-heading h1 { line-height: 1.4; }
+.contact-link { overflow-wrap: anywhere; }
+[id] { scroll-margin-top: 6rem; }
+.content-filters { flex-wrap: wrap; }
+
+@media (max-width: 767px) {
+  .project-item,
+  .writing-item { gap: 0.75rem; }
+}
+
+.site-footer .eyebrow { white-space: nowrap; }

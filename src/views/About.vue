@@ -10,7 +10,7 @@
     <section class="about-hero">
       <div class="section-heading">
         <p class="eyebrow">關於我</p>
-        <h1>專注後端工程、<br>系統重構與可維護架構。</h1>
+        <h1>{{ profile.title }}</h1>
         <p class="page-lead">{{ profile.intro }}</p>
       </div>
 
@@ -27,11 +27,11 @@
           </div>
           <div class="summary-list__item">
             <span>核心能力</span>
-            <strong>API 設計、資料模型、系統重構、測試與部署</strong>
+            <strong>系統重構、效能與資料一致性、LLM 應用</strong>
           </div>
           <div class="summary-list__item">
             <span>關注領域</span>
-            <strong>系統重構, 領域模型, 資料流程, 產品化</strong>
+            <strong>全端交付、Agent 分工、上下文管理與回歸驗收</strong>
           </div>
           <div class="summary-list__item">
             <span>聯絡信箱</span>
@@ -69,7 +69,7 @@
       <div class="section-heading">
         <p class="eyebrow">Work Experience</p>
         <h2 id="experience-heading">工作經歷</h2>
-        <p class="page-lead">從既有平台維護到架構升級，聚焦可以被交接、持續擴充的工程實作。</p>
+        <p class="page-lead">我以解決的問題說明工作經驗；量測條件、我的分工與驗證限制可接續閱讀案例。</p>
       </div>
 
       <ol class="experience-list">
@@ -103,6 +103,12 @@
             <ul class="experience-highlights">
               <li v-for="highlight in experience.highlights" :key="highlight">{{ highlight }}</li>
             </ul>
+            <div v-if="index === 0" class="experience-case-links" aria-label="延伸工作案例">
+              <router-link to="/project/12" class="contact-link">API 效能與回歸</router-link>
+              <router-link to="/project/13" class="contact-link">XLSX 寫檔</router-link>
+              <router-link to="/project/16" class="contact-link">LLM 地圖資訊分析</router-link>
+              <router-link to="/project?kind=work" class="contact-link">全部工作案例 ↗</router-link>
+            </div>
             <div class="tag-list experience-technologies" aria-label="使用技術">
               <span v-for="technology in experience.technologies" :key="technology">
                 {{ technology }}
@@ -201,7 +207,7 @@
         <p class="eyebrow">聯絡方式</p>
         <h3 class="contact-title">直接交流</h3>
         <p class="body-copy">
-          如需交流後端架構、重構策略或大型資料流程處理，歡迎直接來信。
+          歡迎交流後端開發、既有系統重構、LLM 應用與 Agent 工作流程，或討論相關職缺。
         </p>
         <a :href="`mailto:${profile.email}`" class="contact-link">{{ profile.email }}</a>
       </article>
@@ -210,7 +216,7 @@
         <p class="eyebrow">線上連結</p>
         <h3 class="contact-title">社群平台</h3>
         <p class="body-copy">
-          檢視個人開源專案、實驗性工具或骨架代碼。
+          檢視公開作品的程式碼、測試與交付紀錄。
         </p>
         <a :href="profile.githubUrl" target="_blank" rel="noreferrer" class="contact-link">
           GitHub
@@ -265,6 +271,7 @@ const formatIndex = (index) => String(index + 1).padStart(2, '0');
   border-color: var(--accent);
 }
 
+.experience-case-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
 .resume-section {
   gap: 1.25rem;
 }
@@ -296,7 +303,7 @@ const formatIndex = (index) => String(index + 1).padStart(2, '0');
 .experience-item__current,
 .credential-item__period,
 .certification-item span {
-  font-family: 'DM Mono', monospace;
+  font-family: 'DM Mono', 'Noto Sans TC', monospace;
 }
 
 .experience-item__index {
