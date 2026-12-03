@@ -216,8 +216,7 @@ onBeforeUnmount(() => {
 }
 
 .site-nav__mobile-inner {
-  width: min(var(--container-width), calc(100% - 3rem));
-  margin: 0 auto;
+  margin-inline: var(--page-gutter);
   padding: 1rem 0;
   display: flex;
   flex-direction: column;

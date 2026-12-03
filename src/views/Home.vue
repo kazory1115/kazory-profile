@@ -165,6 +165,36 @@ const featuredWritings = computed(() => homeData.value?.writings ?? []);
   color: var(--line-strong);
 }
 
+@media (min-width: 1200px) {
+  .home-hero__content {
+    max-width: none;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(3rem, 6vw, 8rem);
+    align-items: start;
+  }
+
+  .home-hero__name {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    font-size: clamp(3rem, 4vw, 5rem);
+  }
+
+  .home-hero__intro,
+  .home-hero__links {
+    grid-column: 2;
+  }
+
+  .home-hero__intro {
+    grid-row: 1;
+    max-width: 70ch;
+  }
+
+  .home-hero__links {
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
+
 /* Section CTA */
 .section-cta {
   display: flex;

@@ -48,7 +48,8 @@
   --radius-full: 999px;
 
   --nav-bg:    rgba(0, 0, 0, 0.85);
-  --container-width: 1100px;
+  --content-width: 1440px;
+  --page-gutter: clamp(1.5rem, 4vw, 5rem);
   --section-gap: clamp(3rem, 6vw, 4.5rem);
 
   --button-text: #000000;
@@ -95,6 +96,13 @@
 
   --button-text: #ffffff;
   --selection-text: #ffffff;
+}
+
+@media (max-width: 640px) {
+  :root,
+  :root.dark {
+    --page-gutter: 1rem;
+  }
 }
 
 /* ─────────────────────────────────────────
